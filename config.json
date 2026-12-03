@@ -1,0 +1,12 @@
+{
+  "model": "qwen3.5:4b",
+  "ollama_url": "http://127.0.0.1:11434",
+  "ollama_keep_alive": "2m",
+  "timezone": "Asia/Shanghai",
+  "calendar": "日程秘书",
+  "default_duration_minutes": 60,
+  "default_alarm_minutes": 60,
+  "calctl_app": "~/Library/Application Support/CalendarSecretary/Calctl.app",
+  "listen_app": "~/Library/Application Support/CalendarSecretary/Listen.app",
+  "history_file": "history.jsonl"
+}

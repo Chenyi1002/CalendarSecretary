@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="workspace" content="__TOKEN__">
+<title>日程 · 月历</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <div class="brand-text"><strong>日程</strong><span>本地日程秘书</span></div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="section-label">我的日历</p>
+      <div class="calendar-list" id="calendarList"></div>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="sync-badge"><span class="sync-dot"></span>iCloud 已连接</div>
+      <p>语音与解析都在本机完成，<br>提交后写入 iCloud 日历。</p>
+      <p class="shortcut"><kbd>空格</kbd> 按住说话</p>
+    </div>
+  </aside>
+
+  <main class="board">
+    <header class="board-head">
+      <div class="title-block">
+        <h1 id="monthLabel">2026年11月</h1>
+        <p class="subline" id="subline"></p>
+      </div>
+      <div class="nav" role="group" aria-label="月份导航">
+        <button class="nav-btn" id="prev" aria-label="上个月">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
+        </button>
+        <button class="today-btn" id="today">今天</button>
+        <button class="nav-btn" id="next" aria-label="下个月">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="weekdays" id="weekdays" aria-hidden="true"></div>
+    <div class="grid-wrap">
+      <div class="grid" id="grid" role="grid" aria-label="月历"></div>
+      <div class="grid-loading" id="loading" hidden><span class="spinner"></span></div>
+    </div>
+    <footer class="board-foot">
+      <span class="hint">点选日期查看安排 · 悬停日程看时间 · 空白处按住 <kbd>空格</kbd> 说话</span>
+      <button class="refresh" id="refresh" type="button">刷新</button>
+    </footer>
+  </main>
+
+  <aside class="panel" id="panel" aria-label="当天安排">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow" id="dayEyebrow">2026年</p>
+        <h2 id="dayTitle">27日 周五</h2>
+      </div>
+      <button class="panel-close" id="panelClose" aria-label="收起当天安排">×</button>
+    </div>
+
+    <div class="panel-body">
+      <div class="day-events" id="dayEvents"></div>
+
+      <section class="composer">
+        <div class="composer-head">
+          <span>添加日程</span>
+          <span class="composer-tag">本地解析</span>
+        </div>
+        <textarea id="phrase" rows="3" maxlength="2000" placeholder="例如：明天下午三点，和张老师在 A301 开会，提前半小时提醒。"></textarea>
+        <div class="composer-actions">
+          <button class="voice" id="voiceButton" type="button" aria-label="按住说话">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3.2" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+            <span>按住空格说话</span>
+          </button>
+          <button class="primary" id="previewButton" type="button">预览</button>
+        </div>
+        <div class="review" id="review" aria-live="polite"></div>
+        <p class="composer-foot">写入 iCloud 日历「日程秘书」，默认提前 1 小时提醒。</p>
+      </section>
+    </div>
+  </aside>
+</div>
+
+<div class="voice-overlay" id="voiceOverlay" hidden>
+  <div class="voice-card" role="status">
+    <span class="voice-pulse" aria-hidden="true"></span>
+    <div class="voice-copy"><strong>正在聆听</strong><span id="voiceHint">松开即可结束</span></div>
+    <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
