@@ -40,7 +40,7 @@ Calctl.app（EventKit）→ iCloud 日历「日程秘书」→ iPhone 日历可�
 ## 快速开始
 
 ```bash
-git clone https://github.com/<your-username>/CalendarSecretary.git ~/CalendarSecretary
+git clone https://github.com/Chenyi1002/CalendarSecretary.git ~/CalendarSecretary
 cd ~/CalendarSecretary
 ollama pull qwen3.5:4b
 

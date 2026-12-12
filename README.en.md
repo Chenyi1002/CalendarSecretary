@@ -41,7 +41,7 @@ Calctl.app (EventKit) → iCloud calendar "日程秘书" → visible on iPhone +
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-username>/CalendarSecretary.git ~/CalendarSecretary
+git clone https://github.com/Chenyi1002/CalendarSecretary.git ~/CalendarSecretary
 cd ~/CalendarSecretary
 ollama pull qwen3.5:4b
 
